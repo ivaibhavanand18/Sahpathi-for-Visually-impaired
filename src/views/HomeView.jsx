@@ -10,17 +10,19 @@ import {
   Volume2, 
   BookOpen, 
   Users, 
-  AlertTriangle,
   Sparkles,
-  FileText
+  FileText,
+  Bell,
+  MessageSquare
 } from 'lucide-react';
 import { useApp } from '../context/AppContext';
 import { useAccessibility } from '../context/AccessibilityContext';
 import { SUCCESS_STORIES } from '../data/mockData';
 
 export function HomeView() {
-  const { navigateTo, setIsEmergencyOpen } = useApp();
+  const { navigateTo, userRole } = useApp();
   const { speakText, triggerSound, wireframeMode } = useAccessibility();
+  const isVolunteer = userRole === 'volunteer';
 
   const handleSpeech = (text) => {
     triggerSound('click');
@@ -28,10 +30,10 @@ export function HomeView() {
   };
 
   return (
-    <div className="space-y-16 pb-12 animate-in fade-in duration-300">
+    <div className="space-y-10 sm:space-y-14 lg:space-y-16 pb-10 sm:pb-12 animate-in fade-in duration-300">
       {/* Wireframe Marker for College Project Presentation */}
       {wireframeMode && (
-        <div className="max-w-7xl mx-auto px-4 pt-4">
+        <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 pt-4">
           <div className="p-3 bg-black text-white font-mono text-xs border-2 border-dashed border-yellow-400 rounded-lg flex items-center justify-between">
             <span className="font-bold uppercase tracking-wider">
               [Screen 01 – Homepage Wireframe Layout & Structure]
@@ -41,101 +43,115 @@ export function HomeView() {
         </div>
       )}
 
-      {/* Emergency SOS Crisis Banner */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
-        <div className="bg-red-50 border-2 border-red-500 rounded-2xl p-4 sm:p-5 flex flex-col md:flex-row items-center justify-between gap-4 shadow-sm">
-          <div className="flex items-center space-x-3 text-center sm:text-left">
-            <div className="p-3 bg-red-600 text-white rounded-xl shrink-0">
-              <AlertTriangle className="w-6 h-6 animate-bounce" />
-            </div>
-            <div>
-              <h2 className="text-sm sm:text-base font-extrabold text-red-950 flex items-center gap-2">
-                Need an Emergency Scribe within 24 to 48 Hours?
-                <span className="text-[10px] bg-red-600 text-white px-2 py-0.5 rounded-full font-bold uppercase">
-                  Rapid SOS
-                </span>
-              </h2>
-              <p className="text-xs text-red-900 mt-0.5">
-                If your scheduled scribe is unavailable or your exam is tomorrow, our rapid volunteer network is standing by in major Indian cities.
-              </p>
-            </div>
-          </div>
-          <button
-            onClick={() => {
-              triggerSound('emergency');
-              setIsEmergencyOpen(true);
-            }}
-            className="w-full sm:w-auto px-5 py-2.5 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold text-xs shadow-md transition-all shrink-0 active:scale-95 focus:ring-2 focus:ring-amber"
-          >
-            Request Emergency Scribe Now
-          </button>
-        </div>
-      </div>
-
       {/* HERO SECTION */}
       <section
         aria-labelledby="hero-headline"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-8"
+        className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 pt-3 sm:pt-5"
       >
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           {/* Hero Copy (7 cols) */}
           <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
             <div className="inline-flex items-center gap-2 bg-amber-soft border border-amber/40 px-3.5 py-1.5 rounded-full text-xs font-bold text-navy shadow-sm">
               <img
-                src="/sahpathi-logo.avif"
+                src="/sahpathi-logo.jpg"
                 alt="Sahpathi Logo"
-                className="w-5 h-5 rounded-full object-cover inline-block border border-amber"
+                className="w-5 h-5 rounded-full object-contain bg-[#F7F6F2] inline-block border border-amber"
               />
-              <span>Accessibility-First Digital Initiative</span>
+              <span>{isVolunteer ? 'Volunteer Scribe Mode' : 'Student Support Mode'}</span>
               <span className="text-gray-400">•</span>
-              <span className="text-teal font-extrabold">100% Free & Verified</span>
+              <span className="text-teal font-extrabold">
+                {isVolunteer ? 'Earn Verified Service Hours' : '100% Free & Verified'}
+              </span>
             </div>
 
             <h1
               id="hero-headline"
               className="text-3xl sm:text-5xl lg:text-6xl font-extrabold text-navy tracking-tight leading-[1.15]"
             >
-              Every student deserves an{' '}
-              <span className="text-teal underline decoration-amber decoration-4 underline-offset-4">
-                equal chance.
-              </span>
+              {isVolunteer ? (
+                <>
+                  Empower a student&apos;s{' '}
+                  <span className="text-teal underline decoration-amber decoration-4 underline-offset-4">
+                    exam journey.
+                  </span>
+                </>
+              ) : (
+                <>
+                  Every student deserves an{' '}
+                  <span className="text-teal underline decoration-amber decoration-4 underline-offset-4">
+                    equal chance.
+                  </span>
+                </>
+              )}
             </h1>
 
-            <p className="text-base sm:text-xl text-gray-700 leading-relaxed max-w-2xl mx-auto lg:mx-0">
-              Find examination support through a trusted, verified scribe network.
-              Say goodbye to last-minute panic, informal favors, or exam cancellations.
+            <p className="text-base sm:text-xl text-gray-700 leading-relaxed max-w-3xl mx-auto lg:mx-0">
+              {isVolunteer
+                ? 'Join our verified network of student and graduate scribes. Choose exams matching your subject strengths, preferred language, and nearby exam centres.'
+                : 'Find examination support through a trusted, verified scribe network. Say goodbye to last-minute panic, informal favors, or exam cancellations.'}
             </p>
 
             <blockquote className="border-l-4 border-amber pl-4 italic text-sm text-gray-600 max-w-xl mx-auto lg:mx-0">
-              "Your Examination. Your Independence. Our Support."
+              &ldquo;Where Support Meets Opportunity.&rdquo;
             </blockquote>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
-              <button
-                onClick={() => navigateTo('find-scribe')}
-                className="w-full sm:w-auto px-8 py-4 bg-teal hover:bg-teal-dark active:scale-95 text-white font-extrabold text-base rounded-2xl shadow-xl flex items-center justify-center gap-2.5 transition-all focus:ring-4 focus:ring-amber"
-                aria-label="Find a Scribe for your examination"
-              >
-                <Search className="w-5 h-5 text-amber" />
-                <span>Find a Scribe</span>
-                <ArrowRight className="w-4 h-4 ml-1" />
-              </button>
+              {isVolunteer ? (
+                <>
+                  <button
+                    onClick={() => navigateTo('volunteer-register')}
+                    className="w-full sm:w-auto px-8 py-4 bg-amber hover:bg-amber/90 active:scale-95 text-navy font-extrabold text-base rounded-2xl shadow-xl flex items-center justify-center gap-2.5 transition-all focus:ring-4 focus:ring-teal"
+                    aria-label="Register as a Volunteer Scribe"
+                  >
+                    <HeartHandshake className="w-5 h-5 text-navy" />
+                    <span>Register as Volunteer</span>
+                    <ArrowRight className="w-4 h-4 ml-1" />
+                  </button>
 
-              <button
-                onClick={() => navigateTo('volunteer-register')}
-                className="w-full sm:w-auto px-8 py-4 bg-navy hover:bg-navy-light active:scale-95 text-ivory font-extrabold text-base rounded-2xl shadow-md border-2 border-amber/50 flex items-center justify-center gap-2.5 transition-all focus:ring-4 focus:ring-amber"
-                aria-label="Become a Volunteer Scribe"
-              >
-                <HeartHandshake className="w-5 h-5 text-amber" />
-                <span>Become a Volunteer</span>
-              </button>
+                  <button
+                    onClick={() => navigateTo('dashboard')}
+                    className="w-full sm:w-auto px-8 py-4 bg-navy hover:bg-navy-light active:scale-95 text-ivory font-extrabold text-base rounded-2xl shadow-md border-2 border-amber/50 flex items-center justify-center gap-2.5 transition-all focus:ring-4 focus:ring-amber"
+                    aria-label="Open Volunteer Dashboard"
+                  >
+                    <Users className="w-5 h-5 text-amber" />
+                    <span>Volunteer Dashboard</span>
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    onClick={() => navigateTo('find-scribe')}
+                    className="w-full sm:w-auto px-8 py-4 bg-teal hover:bg-teal-dark active:scale-95 text-white font-extrabold text-base rounded-2xl shadow-xl flex items-center justify-center gap-2.5 transition-all focus:ring-4 focus:ring-amber"
+                    aria-label="Find a Scribe for your examination"
+                  >
+                    <Search className="w-5 h-5 text-amber" />
+                    <span>Find a Scribe</span>
+                    <ArrowRight className="w-4 h-4 ml-1" />
+                  </button>
+
+                  <button
+                    onClick={() => navigateTo('volunteer-register')}
+                    className="w-full sm:w-auto px-8 py-4 bg-navy hover:bg-navy-light active:scale-95 text-ivory font-extrabold text-base rounded-2xl shadow-md border-2 border-amber/50 flex items-center justify-center gap-2.5 transition-all focus:ring-4 focus:ring-amber"
+                    aria-label="Become a Volunteer Scribe"
+                  >
+                    <HeartHandshake className="w-5 h-5 text-amber" />
+                    <span>Become a Volunteer</span>
+                  </button>
+                </>
+              )}
             </div>
 
             {/* Audio Listen for Visually Impaired */}
             <div className="pt-2 flex items-center justify-center lg:justify-start">
               <button
-                onClick={() => handleSpeech('Welcome to Sahpathi. Every student deserves an equal chance. Find examination support through a trusted scribe network. Click Find a Scribe to enter your exam details, or click Become a Volunteer to join as a scribe.')}
+                onClick={() =>
+                  handleSpeech(
+                    isVolunteer
+                      ? 'Welcome to Sahpathi Volunteer Mode. Empower a student’s exam journey by volunteering as a verified scribe. Click Register as Volunteer to set up your profile, or open your Volunteer Dashboard.'
+                      : 'Welcome to Sahpathi. Every student deserves an equal chance. Find examination support through a trusted scribe network. Click Find a Scribe to enter your exam details, or click Become a Volunteer to join as a scribe.'
+                  )
+                }
                 className="inline-flex items-center gap-2 text-xs font-bold text-teal hover:text-teal-dark underline p-1 rounded focus:ring-2 focus:ring-amber"
                 aria-label="Listen to audio overview of this section"
               >
@@ -203,7 +219,7 @@ export function HomeView() {
       {/* LIVE PLATFORM METRICS */}
       <section
         aria-label="Sahpathi Impact Metrics"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        className="w-full px-4 sm:px-6 lg:px-10 xl:px-12"
       >
         <div className="bg-white rounded-2xl border-2 border-ivory-border shadow-md p-6 sm:p-8 grid grid-cols-2 lg:grid-cols-4 gap-6 text-center">
           <div className="space-y-1">
@@ -232,17 +248,19 @@ export function HomeView() {
       {/* HOW SAHPATHI WORKS (Section 10.1 Screen 01 & Section 8) */}
       <section
         aria-labelledby="how-it-works-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        className="w-full px-4 sm:px-6 lg:px-10 xl:px-12"
       >
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-3">
           <span className="text-xs font-extrabold text-teal uppercase tracking-widest bg-teal-soft px-3 py-1 rounded-full">
-            Simple 3-Step Process
+            {isVolunteer ? 'Volunteer 3-Step Journey' : 'Simple 3-Step Process'}
           </span>
           <h2 id="how-it-works-heading" className="text-3xl sm:text-4xl font-extrabold text-navy">
-            How Sahpathi Works
+            {isVolunteer ? 'How Volunteering Works' : 'How Sahpathi Works'}
           </h2>
           <p className="text-sm sm:text-base text-gray-700">
-            Connecting students and scribes through a transparent, verified, and structured digital platform.
+            {isVolunteer
+              ? 'Step up as a verified exam scribe in three clear steps and help visually impaired students succeed.'
+              : 'Connecting students and scribes through a transparent, verified, and structured digital platform.'}
           </p>
         </div>
 
@@ -252,16 +270,22 @@ export function HomeView() {
             <div className="w-12 h-12 rounded-2xl bg-navy text-amber flex items-center justify-center font-extrabold text-xl mb-4">
               1
             </div>
-            <h3 className="text-lg font-bold text-navy mb-2">Register & Enter Exam Details</h3>
+            <h3 className="text-lg font-bold text-navy mb-2">
+              {isVolunteer ? 'Create Profile & Verify ID' : 'Register & Enter Exam Details'}
+            </h3>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
-              Enter your examination date, time, subject stream, examination centre, and specific requirements like diagram drawing or formula dictation.
+              {isVolunteer
+                ? 'Share your academic qualifications, subject strengths, spoken languages, preferred exam cities, and weekend or weekday availability.'
+                : 'Enter your examination date, time, subject stream, examination centre, and specific requirements like diagram drawing or formula dictation.'}
             </p>
             <ul className="text-xs text-gray-700 space-y-1 font-medium">
               <li className="flex items-center gap-1.5">
-                <CheckCircle className="w-3.5 h-3.5 text-teal" /> CBSE, UPSC & University formats
+                <CheckCircle className="w-3.5 h-3.5 text-teal" />{' '}
+                {isVolunteer ? 'Quick Aadhaar / College ID check' : 'CBSE, UPSC & University formats'}
               </li>
               <li className="flex items-center gap-1.5">
-                <CheckCircle className="w-3.5 h-3.5 text-teal" /> Language & gender preference
+                <CheckCircle className="w-3.5 h-3.5 text-teal" />{' '}
+                {isVolunteer ? 'Set your own schedule & radius' : 'Language & gender preference'}
               </li>
             </ul>
           </div>
@@ -271,16 +295,22 @@ export function HomeView() {
             <div className="w-12 h-12 rounded-2xl bg-teal text-white flex items-center justify-center font-extrabold text-xl mb-4">
               2
             </div>
-            <h3 className="text-lg font-bold text-navy mb-2">Get Matched with Verified Scribes</h3>
+            <h3 className="text-lg font-bold text-navy mb-2">
+              {isVolunteer ? 'Accept Matching Exam Requests' : 'Get Matched with Verified Scribes'}
+            </h3>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
-              Browse qualified volunteers matching your academic subject, language, and examination centre location. Listen to audio introductions.
+              {isVolunteer
+                ? 'Receive instant notifications for nearby exams matching your subjects. Review exam guidelines and confirm availability in one click.'
+                : 'Browse qualified volunteers matching your academic subject, language, and examination centre location. Listen to audio introductions.'}
             </p>
             <ul className="text-xs text-gray-700 space-y-1 font-medium">
               <li className="flex items-center gap-1.5">
-                <CheckCircle className="w-3.5 h-3.5 text-teal" /> Identity & Degree Verified
+                <CheckCircle className="w-3.5 h-3.5 text-teal" />{' '}
+                {isVolunteer ? 'Subject-matched assignments' : 'Identity & Degree Verified'}
               </li>
               <li className="flex items-center gap-1.5">
-                <CheckCircle className="w-3.5 h-3.5 text-teal" /> Scribe Ethics Code of Conduct
+                <CheckCircle className="w-3.5 h-3.5 text-teal" />{' '}
+                {isVolunteer ? 'Pre-exam chat with student' : 'Scribe Ethics Code of Conduct'}
               </li>
             </ul>
           </div>
@@ -290,16 +320,22 @@ export function HomeView() {
             <div className="w-12 h-12 rounded-2xl bg-amber text-navy flex items-center justify-center font-extrabold text-xl mb-4">
               3
             </div>
-            <h3 className="text-lg font-bold text-navy mb-2">Appear for Exam with Confidence</h3>
+            <h3 className="text-lg font-bold text-navy mb-2">
+              {isVolunteer ? 'Assist & Earn Impact Certificate' : 'Appear for Exam with Confidence'}
+            </h3>
             <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-4">
-              Coordinate meeting point beforehand via pre-exam chat, generate official Scribe Undertaking Forms, and write your paper with peace of mind.
+              {isVolunteer
+                ? 'Arrive at the exam hall with your pre-filled Form-I undertaking, write faithfully for the student, and receive verified volunteer hours.'
+                : 'Coordinate meeting point beforehand via pre-exam chat, generate official Scribe Undertaking Forms, and write your paper with peace of mind.'}
             </p>
             <ul className="text-xs text-gray-700 space-y-1 font-medium">
               <li className="flex items-center gap-1.5">
-                <CheckCircle className="w-3.5 h-3.5 text-teal" /> Compensatory time guidelines
+                <CheckCircle className="w-3.5 h-3.5 text-teal" />{' '}
+                {isVolunteer ? 'Official Volunteer Certificate' : 'Compensatory time guidelines'}
               </li>
               <li className="flex items-center gap-1.5">
-                <CheckCircle className="w-3.5 h-3.5 text-teal" /> Standby emergency backup
+                <CheckCircle className="w-3.5 h-3.5 text-teal" />{' '}
+                {isVolunteer ? 'NSS / College credit ready' : 'Standby emergency backup'}
               </li>
             </ul>
           </div>
@@ -309,9 +345,9 @@ export function HomeView() {
       {/* CORE PROBLEMS SOLVED (Section 2 of Brief) */}
       <section
         aria-labelledby="problems-solved-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        className="w-full px-4 sm:px-6 lg:px-10 xl:px-12"
       >
-        <div className="bg-navy text-ivory rounded-3xl p-8 sm:p-12 border-4 border-amber shadow-xl">
+        <div className="bg-navy text-ivory rounded-2xl sm:rounded-3xl p-5 sm:p-8 lg:p-12 border-4 border-amber shadow-xl">
           <div className="max-w-3xl mb-8 space-y-2">
             <span className="text-xs uppercase font-extrabold text-amber tracking-widest">
               Why Sahpathi is Essential
@@ -346,7 +382,7 @@ export function HomeView() {
       {/* SUCCESS STORIES & TESTIMONIALS (Section 4.1 & 12) */}
       <section
         aria-labelledby="stories-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        className="w-full px-4 sm:px-6 lg:px-10 xl:px-12"
       >
         <div className="text-center max-w-3xl mx-auto mb-10 space-y-2">
           <span className="text-xs font-extrabold text-teal uppercase tracking-widest bg-teal-soft px-3 py-1 rounded-full">
@@ -403,29 +439,92 @@ export function HomeView() {
         </div>
       </section>
 
+      {/* EXAM DAY COMPANION MODE */}
+      <section
+        aria-labelledby="companion-mode-heading"
+        className="w-full px-4 sm:px-6 lg:px-10 xl:px-12"
+      >
+        <div className="bg-white rounded-2xl sm:rounded-3xl border-2 border-teal shadow-md p-5 sm:p-8 lg:p-10 space-y-6">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-ivory-border pb-5">
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-widest text-teal bg-teal-soft px-3 py-1 rounded-full">
+                <ShieldCheck className="w-3.5 h-3.5" />
+                Exam Day Companion Mode
+              </span>
+              <h2 id="companion-mode-heading" className="text-2xl sm:text-3xl font-extrabold text-navy">
+                Safer, Stress-Free Examination Day
+              </h2>
+              <p className="text-xs sm:text-sm text-gray-600 max-w-2xl">
+                Make exam day safer and less stressful with coordinated check-ins, backup support, and timely updates.
+              </p>
+            </div>
+
+            <button
+              onClick={() => navigateTo('exam-day')}
+              className="w-full md:w-auto px-6 py-3 min-h-[46px] bg-navy hover:bg-navy-light text-ivory font-extrabold text-xs sm:text-sm rounded-xl shadow flex items-center justify-center gap-2 shrink-0 transition-all"
+            >
+              <span>Open Exam Day Companion</span>
+              <ArrowRight className="w-4 h-4 text-amber" />
+            </button>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="bg-ivory-light p-5 rounded-2xl border border-ivory-border space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-teal text-white flex items-center justify-center">
+                <Bell className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-navy">Live Check-In & Backup Scribe Pool</h3>
+              <p className="text-xs text-gray-600 leading-relaxed">
+                Two hours before the exam, the assigned scribe receives a check-in alert. If they don’t confirm or cancel at the last minute, the system alerts verified nearby standby scribes so a backup can be found quickly.
+              </p>
+            </div>
+
+            <div className="bg-ivory-light p-5 rounded-2xl border border-ivory-border space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-amber text-navy flex items-center justify-center">
+                <FileText className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-navy">Accessible Exam-Day Document Kit</h3>
+              <p className="text-xs text-gray-600 leading-relaxed">
+                Generate a printable, accessible PDF containing the scribe declaration form, educational proof, and ID card—ready to present to exam-center invigilators.
+              </p>
+            </div>
+
+            <div className="bg-ivory-light p-5 rounded-2xl border border-ivory-border space-y-2">
+              <div className="w-10 h-10 rounded-xl bg-navy text-amber flex items-center justify-center">
+                <MessageSquare className="w-5 h-5" />
+              </div>
+              <h3 className="text-base font-bold text-navy">Guardian & Parent Updates</h3>
+              <p className="text-xs text-gray-600 leading-relaxed">
+                With the candidate’s permission, send optional SMS or WhatsApp updates to a parent or guardian at key milestones, such as when the student and scribe arrive at the exam center.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FINAL CALL TO ACTION */}
       <section
         aria-label="Take Action"
-        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"
+        className="w-full px-4 sm:px-6 lg:px-10 xl:px-12"
       >
-        <div className="bg-teal text-white rounded-3xl p-8 sm:p-12 text-center space-y-6 shadow-xl">
-          <h2 className="text-3xl sm:text-4xl font-extrabold max-w-2xl mx-auto">
+        <div className="bg-teal text-white rounded-2xl sm:rounded-3xl p-6 sm:p-10 lg:p-12 text-center space-y-5 sm:space-y-6 shadow-xl">
+          <h2 className="text-2xl sm:text-4xl font-extrabold max-w-2xl mx-auto">
             Ready to arrange a scribe or volunteer your knowledge?
           </h2>
-          <p className="text-base text-teal-soft max-w-xl mx-auto">
+          <p className="text-sm sm:text-base text-teal-soft max-w-xl mx-auto">
             Join thousands of students and volunteers breaking examination barriers across India.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-2">
+          <div className="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 pt-2">
             <button
               onClick={() => navigateTo('find-scribe')}
-              className="px-8 py-3.5 bg-amber hover:bg-amber-dark text-navy font-extrabold text-sm rounded-xl shadow-lg transition-transform active:scale-95"
+              className="w-full sm:w-auto px-6 sm:px-8 py-3.5 min-h-[48px] bg-amber hover:bg-amber-dark text-navy font-extrabold text-sm rounded-xl shadow-lg transition-transform active:scale-95"
             >
               Book Scribe for Upcoming Exam
             </button>
             <button
               onClick={() => navigateTo('volunteer-register')}
-              className="px-8 py-3.5 bg-navy hover:bg-navy-light text-ivory font-extrabold text-sm rounded-xl shadow-md transition-transform active:scale-95"
+              className="w-full sm:w-auto px-6 sm:px-8 py-3.5 min-h-[48px] bg-navy hover:bg-navy-light text-ivory font-extrabold text-sm rounded-xl shadow-md transition-transform active:scale-95"
             >
               Sign Up as Volunteer
             </button>

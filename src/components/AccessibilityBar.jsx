@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Volume2, VolumeX, Eye, Type, Mic, Palette, Layout, Info } from 'lucide-react';
+import { Volume2, VolumeX, Eye, Type, Mic, Palette } from 'lucide-react';
 import { useAccessibility } from '../context/AccessibilityContext';
 
 export function AccessibilityBar({ onOpenVoiceAssistant }) {
@@ -12,8 +12,6 @@ export function AccessibilityBar({ onOpenVoiceAssistant }) {
     speakText,
     stopSpeaking,
     isSpeaking,
-    wireframeMode,
-    toggleWireframe,
   } = useAccessibility();
 
   const [isThemeMenuOpen, setIsThemeMenuOpen] = useState(false);
@@ -42,23 +40,11 @@ export function AccessibilityBar({ onOpenVoiceAssistant }) {
       {/* Top Universal Accessibility Quick-Bar */}
       <header
         aria-label="Universal Accessibility Toolbar"
-        className="bg-navy-dark text-ivory border-b border-navy-light text-xs px-3 sm:px-6 py-2 sticky top-0 z-40"
+        className="bg-navy-dark text-ivory border-b border-navy-light text-xs px-3 sm:px-6 py-2 lg:py-0 lg:min-h-[44px] lg:flex lg:items-center relative"
       >
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-          {/* Left: Tagline & Accessibility Indicator */}
-          <div className="flex items-center space-x-2">
-            <span className="font-bold text-amber tracking-wide flex items-center gap-1">
-              <span className="inline-block w-2 h-2 rounded-full bg-green-400 animate-pulse" />
-              ACCESSIBILITY TOOLBAR
-            </span>
-            <span className="hidden md:inline text-gray-300">|</span>
-            <span className="hidden md:inline text-gray-300 italic">
-              Your Examination. Your Independence. Our Support.
-            </span>
-          </div>
-
-          {/* Right: Quick Action Controls */}
-          <div className="flex items-center flex-wrap gap-1.5 sm:gap-2">
+        <div className="w-full px-1 sm:px-2 lg:px-4 flex flex-wrap items-center justify-center md:justify-end gap-2">
+          {/* Quick Action Controls */}
+          <div className="flex items-center justify-center flex-wrap gap-1.5 sm:gap-2">
             {/* Screen Reader Read Aloud */}
             {isSpeaking ? (
               <button
@@ -83,11 +69,11 @@ export function AccessibilityBar({ onOpenVoiceAssistant }) {
             {/* Voice Assistant Mic */}
             <button
               onClick={onOpenVoiceAssistant}
-              className="flex items-center gap-1 px-2.5 py-1 bg-navy-surface hover:bg-navy-light text-amber border border-amber/40 rounded-md font-semibold transition-colors"
+              className="flex items-center gap-1 px-2.5 py-1.5 sm:py-1 bg-navy-surface hover:bg-navy-light text-amber border border-amber/40 rounded-md font-semibold transition-colors"
               aria-label="Open Voice Assistant for hands-free navigation"
             >
               <Mic className="w-3.5 h-3.5" />
-              <span className="hidden xs:inline">Voice Commands</span>
+              <span className="hidden sm:inline">Voice Commands</span>
             </button>
 
             {/* High Contrast Toggle */}
@@ -130,7 +116,7 @@ export function AccessibilityBar({ onOpenVoiceAssistant }) {
 
               {isThemeMenuOpen && (
                 <div
-                  className="absolute right-0 mt-1 w-48 bg-navy border-2 border-amber rounded-lg shadow-xl py-1 z-50 text-xs"
+                  className="absolute right-0 mt-1 w-52 max-w-[calc(100vw-1.5rem)] bg-navy border-2 border-amber rounded-lg shadow-xl py-1 z-50 text-xs"
                   role="menu"
                 >
                   <button
@@ -176,22 +162,6 @@ export function AccessibilityBar({ onOpenVoiceAssistant }) {
                 </div>
               )}
             </div>
-
-            {/* Wireframe Blueprint Mode Switcher (Section 10 of Brief) */}
-            <button
-              onClick={toggleWireframe}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-md font-bold transition-all ${
-                wireframeMode
-                  ? 'bg-white text-black ring-2 ring-black font-mono border-2 border-dashed border-black'
-                  : 'bg-navy-surface hover:bg-navy-light text-gray-300 border border-gray-600'
-              }`}
-              aria-pressed={wireframeMode}
-              title="Toggle Wireframe Blueprint view (for project presentation and design submission)"
-              aria-label="Toggle low-fidelity wireframe blueprint mode"
-            >
-              <Layout className="w-3.5 h-3.5 text-amber" />
-              <span>{wireframeMode ? 'Wireframe Mode: ON' : 'Wireframe View'}</span>
-            </button>
           </div>
         </div>
       </header>

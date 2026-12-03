@@ -12,23 +12,23 @@ export function Footer() {
       aria-label="Footer and Accessibility Information"
       className="bg-navy-dark text-ivory/90 border-t-4 border-amber pt-12 pb-8 mt-16"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12">
         {/* Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 pb-10 border-b border-gray-700">
           {/* Col 1 & 2: Brand & Mission */}
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center space-x-3">
-              <div className="w-11 h-11 rounded-xl bg-ivory overflow-hidden flex items-center justify-center border-2 border-amber shadow-sm shrink-0">
+              <div className="w-11 h-11 rounded-xl bg-[#F7F6F2] overflow-hidden flex items-center justify-center border-2 border-amber shadow-sm shrink-0">
                 <img
-                  src="/sahpathi-logo.avif"
+                  src="/sahpathi-logo.jpg"
                   alt="Sahpathi Logo"
-                  className="w-full h-full object-cover"
+                  className="w-full h-full object-contain"
                 />
               </div>
               <span className="text-2xl font-extrabold tracking-tight text-ivory">SAHPATHI</span>
             </div>
             <p className="text-sm text-gray-300 leading-relaxed max-w-sm">
-              Your Examination. Your Independence. Our Support.
+              Where Support Meets Opportunity.
               An accessibility-focused digital platform connecting blind and visually impaired students with eligible, verified volunteer scribes across India.
             </p>
             <div className="pt-2 text-xs text-amber space-y-1">

@@ -50,7 +50,7 @@ export function DashboardView() {
   };
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 animate-in fade-in duration-300">
+    <div className="w-full px-4 sm:px-6 lg:px-10 xl:px-12 py-8 animate-in fade-in duration-300">
       {/* Wireframe Marker */}
       {wireframeMode && (
         <div className="mb-4 p-3 bg-black text-white font-mono text-xs border-2 border-dashed border-yellow-400 rounded-lg flex items-center justify-between">
@@ -116,6 +116,14 @@ export function DashboardView() {
                 Volunteer View
               </button>
             </div>
+
+            <button
+              onClick={() => navigateTo('exam-day')}
+              className="px-3.5 py-2 bg-teal hover:bg-teal-dark text-white rounded-xl text-xs font-extrabold flex items-center gap-1.5 shadow-sm"
+            >
+              <ShieldCheck className="w-4 h-4 text-amber" />
+              <span>Exam Day Companion</span>
+            </button>
 
             <button
               onClick={handleListenDashboard}

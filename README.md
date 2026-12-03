@@ -2,8 +2,7 @@
 ### Connecting Visually Impaired Students with Scribes
 **Accessibility-Focused Digital Platform • Social Impact Initiative**
 
-> *"Your Examination. Your Independence. Our Support."*  
-> *Alternative Tagline: "Making education accessible, one scribe at a time."*
+> *"Where Support Meets Opportunity."*
 
 ---
 
@@ -86,4 +85,3 @@ npm run build
 
 ## 📄 License
 This project is open-source and dedicated to social impact and equal educational opportunities for students with disabilities.
-

@@ -3,6 +3,20 @@
 @tailwind utilities;
 
 /* Base Accessibility & Contrast Styles */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
+}
+
 :root {
   --color-primary: #142A43;
   --color-bg: #F7F4EA;

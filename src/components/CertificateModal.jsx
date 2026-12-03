@@ -19,7 +19,7 @@ export function CertificateModal({ isOpen, onClose, volunteerName = "Rohan Sen",
       aria-labelledby="cert-title"
       className="fixed inset-0 z-50 bg-navy/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto"
     >
-      <div className="bg-white text-navy border-4 border-amber rounded-2xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative animate-in fade-in zoom-in-95 my-auto">
+      <div className="bg-white text-navy border-4 border-amber rounded-2xl max-w-2xl w-full p-4 sm:p-8 shadow-2xl relative animate-in fade-in zoom-in-95 my-auto">
         <button
           onClick={onClose}
           className="absolute top-4 right-4 p-2 rounded-lg text-gray-700 hover:bg-gray-200"
@@ -29,7 +29,7 @@ export function CertificateModal({ isOpen, onClose, volunteerName = "Rohan Sen",
         </button>
 
         {/* Certificate Printable Canvas */}
-        <div className="border-8 border-double border-navy p-6 sm:p-8 bg-ivory-light text-center relative rounded-lg">
+        <div className="border-4 sm:border-8 border-double border-navy p-4 sm:p-8 bg-ivory-light text-center relative rounded-lg">
           <div className="absolute top-3 left-3 text-amber opacity-60">
             <Award className="w-10 h-10" />
           </div>
@@ -58,7 +58,7 @@ export function CertificateModal({ isOpen, onClose, volunteerName = "Rohan Sen",
             </p>
           </div>
 
-          <div className="grid grid-cols-3 gap-2 pt-4 border-t border-navy/20 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-2 pt-4 border-t border-navy/20 text-xs">
             <div>
               <p className="font-bold text-navy">Verified ID</p>
               <p className="text-gray-600 flex items-center justify-center gap-1 text-[11px]">

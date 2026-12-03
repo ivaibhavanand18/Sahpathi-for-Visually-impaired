@@ -22,6 +22,7 @@ import { EligibilityCheckerView } from './views/EligibilityCheckerView';
 import { DocumentAssistanceView } from './views/DocumentAssistanceView';
 import { HelpSupportView } from './views/HelpSupportView';
 import { ExamCentresView } from './views/ExamCentresView';
+import { ExamDayCompanionView } from './views/ExamDayCompanionView';
 
 function MainAppContent() {
   const { activeTab, isChatOpen, setIsChatOpen, isEmergencyOpen, setIsEmergencyOpen } = useApp();
@@ -53,6 +54,8 @@ function MainAppContent() {
         return <DocumentAssistanceView />;
       case 'exam-centres':
         return <ExamCentresView />;
+      case 'exam-day':
+        return <ExamDayCompanionView />;
       case 'help-support':
         return <HelpSupportView />;
       default:
@@ -62,19 +65,25 @@ function MainAppContent() {
 
   return (
     <div className="min-h-screen flex flex-col font-sans transition-colors duration-200">
-      {/* Top Accessibility Bar */}
-      <AccessibilityBar onOpenVoiceAssistant={() => setIsVoiceModalOpen(true)} />
+      {/* Top Accessibility Bar (below Navbar on mobile/tablet, above Navbar on desktop) */}
+      <div className="order-2 lg:order-1 lg:sticky lg:top-0 z-20 lg:z-40">
+        <AccessibilityBar onOpenVoiceAssistant={() => setIsVoiceModalOpen(true)} />
+      </div>
 
       {/* Main Accessible Navigation */}
-      <Navbar />
+      <div className="order-1 lg:order-2 sticky top-0 lg:top-[44px] z-30">
+        <Navbar />
+      </div>
 
       {/* Main Landmark for Screen Readers and Keyboard Skip Links */}
-      <main id="main-content" tabIndex="-1" className="flex-1 focus:outline-none">
+      <main id="main-content" tabIndex="-1" className="order-3 flex-1 focus:outline-none">
         {renderActiveView()}
       </main>
 
       {/* Comprehensive Accessible Footer */}
-      <Footer />
+      <div className="order-4">
+        <Footer />
+      </div>
 
       {/* Persistent Modals */}
       <VoiceAssistantModal
